@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (updated) {
     const d = new Date(document.lastModified);
     const pad = n => String(n).padStart(2, "0");
-    updated.textContent = `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${String(d.getFullYear()).slice(2)}`;
+    updated.textContent = `${pad(d.getMonth() + 1)}/${pad(d.getDate())}/${String(d.getFullYear()).slice(2)}`;
   }
 
   const img = document.querySelector(".collage .p-organ img");
