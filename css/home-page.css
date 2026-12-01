@@ -240,7 +240,9 @@ body.home-page { min-height: 100vh; overflow: hidden; }
      whole band always ends above the tagline and credits. On a short screen (Safari with its toolbars, an SE) --u shrinks and
      the band scales down with it instead of running over the text. The 97 is the band's depth in u (organ top to eyes bottom);
      184px is the text stack beneath it. */
-  #hero { --band: max(31%, 12.9rem); --u: min(1vw, calc((100vh - 184px - max(31vh, 12.9rem)) / 97)); }   /* 12.9rem keeps the band under the name on very short screens */
+  /* svh = the visible height with the browser toolbars showing; plain vh is the taller toolbar-less height on iOS, which pushed the art over the text */
+  #hero { height: 100vh; height: 100svh; --band: max(31%, 12.9rem); --u: min(1vw, calc((100vh - 12rem - max(31vh, 12.9rem)) / 97)); }   /* 12.9rem keeps the band under the name on very short screens */
+  @supports (height: 1svh) { #hero { --u: min(1vw, calc((100svh - 12rem - max(31svh, 12.9rem)) / 97)); } }
   .p-organ   { left: 20%; top: var(--band);                                 width: calc(58 * var(--u)); }
   .p-academy { right: 2%; top: calc(var(--band) + 43.2 * var(--u));         width: calc(36 * var(--u)); }
   .p-machine { left: 2%;  top: calc(var(--band) + 30.1 * var(--u));         width: calc(38 * var(--u)); }
@@ -295,7 +297,8 @@ body.home-page { min-height: 100vh; overflow: hidden; }
    always stays between the name and the text stack instead of running into it. Numbers below are in 3:4-screen percent:
    left is measured from the centre so the band shrinks around the middle, top from just under the name. */
 @media (min-width: 701px) and (max-width: 1100px) and (orientation: portrait) {
-  #hero { --u: min(1vw, calc((100vh - 46.7vw - 190px) / 60)); }   /* the organ's foot is 60u below the band top; the text stack needs 190px */
+  #hero { --u: min(1vw, calc((100vh - 46.7vw - 12.5rem) / 60)); }   /* the organ's foot is 60u below the band top; the text stack needs 190px */
+  @supports (height: 1svh) { #hero { --u: min(1vw, calc((100svh - 46.7vw - 12.5rem) / 60)); } }
   .p-organ   { left: calc(50% - 46 * var(--u)); top: calc(46.7vw + 6.7 * var(--u));  width: calc(40 * var(--u)); }
   .p-academy { left: calc(50% - 11 * var(--u)); top: calc(46.7vw + 3.3 * var(--u));  width: calc(29 * var(--u)); right: auto; }   /* overlaps the organ's right edge */
   .p-machine { left: calc(50% - 9 * var(--u));  top: calc(46.7vw + 25.3 * var(--u)); width: calc(35 * var(--u)); }                /* under the academy, tucked against the organ */
