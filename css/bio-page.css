@@ -28,7 +28,7 @@
   filter: url(#xerox-photo);
   clip-path: polygon(0 0, 92% 0, 100% 10%, 100% 100%, 8% 100%, 0 90%);
 }
-.bio-media img.live { filter: brightness(1.7) contrast(1.1) url(#xerox-photo); }   /* dark, red-lit club shot: lift it so the face and kit print */
+.bio-media img.live { filter: brightness(1.6) contrast(1.1) url(#xerox-photo); }   /* dark, red-lit club shot: lift it so the face and kit print */
 .bio-media img.dim { filter: brightness(2.3) contrast(1.05) url(#xerox-photo); }   /* low-light photo: lift it so the figure prints */
 .bio-media img.sun { filter: brightness(0.93) contrast(1.2) saturate(1.2) url(#xerox-photo); }   /* bright daylight shot: pull the highlights down so the white shirt keeps its folds and the sky stays clean */
 .bio-media img:nth-child(2) { margin-top: 3rem; clip-path: polygon(0 8%, 100% 0, 100% 92%, 90% 100%, 0 100%); }
