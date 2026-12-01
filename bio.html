@@ -39,6 +39,20 @@
         <feFuncB type="linear" slope="4.5" intercept="-1.4"/>
       </feComponentTransfer>
     </filter>
+    <!-- photo version of the xerox: fine toner roughness instead of the big slow warp (which made straight lines in photos look wavy), and a gentler curve so midtones survive -->
+    <filter id="xerox-photo" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="4" result="rough"/>
+      <feDisplacementMap in="SourceGraphic" in2="rough" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feColorMatrix in="d" type="saturate" values="0" result="gray"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 0 1" result="grainGray"/>
+      <feComposite in="gray" in2="grainGray" operator="arithmetic" k1="0" k2="1" k3="0.4" k4="-0.2" result="noisy"/>
+      <feComponentTransfer in="noisy">
+        <feFuncR type="linear" slope="3.4" intercept="-0.95"/>
+        <feFuncG type="linear" slope="3.4" intercept="-0.95"/>
+        <feFuncB type="linear" slope="3.4" intercept="-0.95"/>
+      </feComponentTransfer>
+    </filter>
     <filter id="xerox-light" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="warp"/>
       <feDisplacementMap in="SourceGraphic" in2="warp" scale="4" xChannelSelector="R" yChannelSelector="G" result="rough"/>
@@ -81,8 +95,9 @@
           <h2><span class="num">01</span><span class="lab">Personal</span></h2>
           <div class="bio-split">
             <div class="bio-media">
-              <img src="images/drum.JPEG" alt="">
-            </div>
+              <img src="images/bio-live-drums.jpg" alt="" class="live" style="--ar: 1.5; --w: 2.0; object-position: 60% 25%">
+              <img src="images/bio-bass.jpg" alt="" class="dim" style="--ar: 0.85; --w: 1.1; object-position: 50% 0%">
+              </div>
             <div class="bio-text">
               <p>I was a nerd growing up (and still am): straight-A student, glued to video games, falling asleep to math and science videos. I took apart laptops and jailbroke iPhones just to see what was possible, so studying electrical engineering made sense.</p>
               <p>Music started with the viola in 5th grade. In middle school I tried French Horn, which I was terrible at, then percussion, which clicked immediately. Drumline took over my life, from scholastic circuits to independent organizations in college, with countless hours alone in practice rooms. Then COVID hit, the music world paused, and I put down my sticks.</p>
@@ -97,6 +112,10 @@
         <section class="bio-panel" id="audio">
           <h2><span class="num">02</span><span class="lab">Audio / Music / Media</span></h2>
           <div class="bio-split">
+            <div class="bio-media">
+              <img src="images/bio-pyramid.jpg" alt="" class="sun" style="--ar: 1.5">
+              <img src="images/bio-performance.jpg" alt="" class="stage" style="--ar: 0.83">
+            </div>
             <div class="bio-text">
               <p>I've been playing music for 15+ years, most of it as a percussionist in classical and marching ensembles. These days it's guitar and electronics, drum set, bass, and producing. My setup:</p>
               <div class="gear" id="gear">
