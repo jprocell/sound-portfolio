@@ -241,7 +241,9 @@ body.home-page { min-height: 100vh; overflow: hidden; }
      the band scales down with it instead of running over the text. The 97 is the band's depth in u (organ top to eyes bottom);
      184px is the text stack beneath it. */
   /* svh = the visible height with the browser toolbars showing; plain vh is the taller toolbar-less height on iOS, which pushed the art over the text */
-  #hero { height: 100vh; height: 100svh; --band: max(31%, 12.9rem); --u: min(1vw, calc((100vh - 12rem - max(31vh, 12.9rem)) / 97)); }   /* 12.9rem keeps the band under the name on very short screens */
+  /* pin the page to the visible screen so iOS can't scroll the document and slide the art away from the fixed text */
+  body.home-page { position: fixed; inset: 0; min-height: 0; overflow: hidden; }
+  #hero { height: 100%; --band: max(31%, 12.9rem); --u: min(1vw, calc((100vh - 12rem - max(31vh, 12.9rem)) / 97)); }   /* 12.9rem keeps the band under the name on very short screens */
   @supports (height: 1svh) { #hero { --u: min(1vw, calc((100svh - 12rem - max(31svh, 12.9rem)) / 97)); } }
   .p-organ   { left: 20%; top: var(--band);                                 width: calc(58 * var(--u)); }
   .p-academy { right: 2%; top: calc(var(--band) + 43.2 * var(--u));         width: calc(36 * var(--u)); }
