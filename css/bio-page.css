@@ -125,6 +125,13 @@
 #audio a { color: var(--bg); }
 #engineering { border-top: 2px solid var(--ink); }
 
+/* photos only stack on phones; tablets keep the side-by-side row */
+@media (max-width: 520px) {
+  .bio-media { flex-direction: column; }
+  .bio-media img { flex: none; }
+  .bio-media img:nth-child(2) { margin-top: 0; }
+}
+
 @media (max-width: 800px) {
   .bio-panel { grid-template-columns: 1fr; }
   .bio-panel > h2 { position: static; flex-direction: row; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
@@ -132,8 +139,6 @@
   .bio-split { grid-column: 1; }
   #personal .bio-text { columns: 1; }
   .eng-intro { grid-template-columns: 1fr; }
-  .bio-media { flex-direction: column; }
-  .bio-media img:nth-child(2) { margin-top: 0; }
   .dropdown-content > ul > li { grid-template-columns: 1fr; gap: 0.3rem; }
   .bio-dropdown.years .dropdown-content > ul > li { font-size: 2rem; grid-template-columns: 1fr; }
 }
