@@ -21,12 +21,16 @@
 /* Photos: xerox + cut corners, offset in a stagger */
 .bio-media { display: flex; align-items: flex-start; gap: 1.25rem; }
 .bio-media img {
-  flex: 1 1 0; min-width: 0; width: 100%;
-  max-height: 24rem; object-fit: cover;
+  /* each photo keeps its own shape (--ar) and shares the row in proportion, so they come out the same height and nothing is cropped */
+  flex: var(--w, var(--ar, 1)) 1 0; min-width: 0; width: 100%;
+  aspect-ratio: var(--ar, 1.5); object-fit: cover;
   mix-blend-mode: multiply;
-  filter: url(#xerox);
+  filter: url(#xerox-photo);
   clip-path: polygon(0 0, 92% 0, 100% 10%, 100% 100%, 8% 100%, 0 90%);
 }
+.bio-media img.live { filter: brightness(1.6) contrast(1.1) url(#xerox-photo); }   /* dark, red-lit club shot: lift it so the face and kit print */
+.bio-media img.dim { filter: brightness(2.3) contrast(1.05) url(#xerox-photo); }   /* low-light photo: lift it so the figure prints */
+.bio-media img.sun { filter: brightness(0.93) contrast(1.2) saturate(1.2) url(#xerox-photo); }   /* bright daylight shot: pull the highlights down so the white shirt keeps its folds and the sky stays clean */
 .bio-media img:nth-child(2) { margin-top: 3rem; clip-path: polygon(0 8%, 100% 0, 100% 92%, 90% 100%, 0 100%); }
 
 /* 01 Personal: text runs in two columns */
@@ -41,7 +45,7 @@
 
 /* 02 Audio: text first, one wide photo strip after it */
 #audio .bio-media { order: 2; }
-#audio .bio-media img { max-height: 16rem; clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); }
+#audio .bio-media img { clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); }
 
 /* My Gear: clickable tabs, one panel per category */
 .gear { margin: 0 0 2rem; }
@@ -107,7 +111,9 @@
 #audio::before { content: ""; position: absolute; left: 0; right: 0; top: 1.5rem; border-top: 2px solid var(--bg); }
 #audio ::selection { background: var(--bg); color: var(--ink); }
 #audio > h2 .num { -webkit-text-stroke-color: var(--bg); }
-#audio .bio-media img { filter: url(#xerox) invert(1); mix-blend-mode: screen; }
+#audio .bio-media img { filter: url(#xerox-photo) invert(1); mix-blend-mode: screen; }
+#audio .bio-media img.sun { filter: brightness(0.93) contrast(1.2) saturate(1.2) url(#xerox-photo); mix-blend-mode: normal; }   /* daylight photo on the dark slab: print it as a pasted-on sheet, not inverted */
+#audio .bio-media img.stage { filter: brightness(0.9) contrast(1.05) url(#xerox-photo); }   /* mostly light photo: push it brighter so the inverted version keeps the figure dark and the background from washing out */
 #audio .gear-title { border-bottom-color: var(--bg); }
 #audio .gear-tabs button { border-color: var(--bg); }
 #audio .gear-tabs button:hover { background: rgba(217,214,207,0.16); }

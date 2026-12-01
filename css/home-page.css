@@ -123,7 +123,7 @@ body.home-page { min-height: 100vh; overflow: hidden; }
   mix-blend-mode: multiply;
   filter: url(#xerox-fine);
 }
-.barcode svg { display: block; width: 100%; height: 1.9rem; fill: var(--ink); }
+.barcode img { display: block; width: 100%; height: 1.9rem; object-fit: cover; object-position: 50% 50%; }
 /* folds: each is a hairline dark/light pair, like a creased sticker; plus faint mottling */
 .barcode::after {
   content: "";
@@ -180,8 +180,9 @@ body.home-page { min-height: 100vh; overflow: hidden; }
   color: var(--ink);
   margin: 0;
   max-width: 20rem;
+  line-height: 1.6;
 }
-.hero-left-inner h2 { position: fixed; top: 9.75rem; left: var(--gutter); z-index: 4; }
+.hero-left-inner h2 { position: fixed; top: 4.5rem; left: var(--gutter); z-index: 4; }
 .hero-right { position: absolute; right: var(--gutter); top: 4.5rem; text-align: right; }
 .hero-right p { position: static; }
 .hero-left-line { display: none; }
@@ -189,13 +190,20 @@ body.home-page { min-height: 100vh; overflow: hidden; }
 
 /* Footer row: clock bottom-left, credit bottom-right */
 .corner { position: fixed; bottom: 0.9rem; z-index: 4; font-family: var(--mono); font-size: 0.72rem; text-transform: lowercase; }
-#clock { left: var(--gutter); bottom: auto; top: 11.25rem; }
+#clock { left: var(--gutter); bottom: auto; top: calc(4.5rem + 1.6 * 0.72rem); line-height: 1.6; }
 #updated {
   left: var(--gutter);
   bottom: 1.1rem;
   font-size: 0.55rem;
   background: rgba(217, 214, 207, 0.9);
   padding: 0.25rem 0.4rem;
+}
+/* wide screens: the nav is a column down the left edge, so the left tagline block starts below it; nav, tagline and clock share one line pitch (0.72rem at 1.6) */
+@media (min-width: 1100px) {
+  .hero-left-inner h2 { top: 9.75rem; }
+  #clock { top: calc(9.75rem + 1.6 * 0.72rem); }
+  body.home-page .nav-bar { gap: 0; }
+  body.home-page .nav-bar li { line-height: 1.152rem; }
 }
 #art-credit {
   right: var(--gutter);
@@ -252,7 +260,7 @@ body.home-page { min-height: 100vh; overflow: hidden; }
 
   /* barcode sticker turned on its side so it fits the gap to the right of the organ */
   .barcode { left: 78%; top: max(38%, 15rem); width: 34%; padding: 0.4rem 0.55rem 0.3rem; transform: rotate(-90deg); }
-  .barcode svg { height: 2rem; }
+  .barcode img { height: 2rem; }
 
   /* halftone patch turned on its side beside the name, on the opposite side from JOSH: dots swell to the left and run off the page edge */
   /* sized and placed from the name's own font size (cap height 0.67em, first line starts 0.065em below the block top), so it stays level with JOSH at any screen size */
